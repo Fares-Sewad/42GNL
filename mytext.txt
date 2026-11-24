@@ -1,0 +1,3 @@
+hello world
+core student to 42 amman 
+welcome to 42amman
