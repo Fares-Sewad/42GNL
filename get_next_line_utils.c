@@ -19,6 +19,19 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (ptr);
 }
 
+char	*ft_strdup(const char *s)
+{
+	char	*pt;
+	size_t	len;
+
+	len = ft_strlen((char *) s);
+	pt = (char *) malloc(len + 1);
+	if (!pt)
+		return (NULL);
+	ft_memcpy(pt, s, len + 1);
+	return (pt);
+}
+
 size_t	ft_strlen(const char *str)
 {
 	size_t	count;
@@ -27,4 +40,33 @@ size_t	ft_strlen(const char *str)
 	while (str[count] != '\0')
 		count++;
 	return (count);
+}
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
+{
+	const unsigned char	*sptr;
+	unsigned char		*ptr;
+
+	if (!dest && !src)
+		return (NULL);
+	sptr = (const unsigned char *) src;
+	ptr = dest;
+	while (n--)
+		*ptr++ = *sptr++;
+	return (dest);
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	if (!s)
+		return (NULL);
+	while (*s)
+	{
+		if (*s == (char)c)
+			return ((char *)s);
+		s++;
+	}
+	if (*s == (char)c)
+		return ((char *)s);
+	return (NULL);
 }
